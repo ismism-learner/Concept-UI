@@ -116,6 +116,12 @@ export class CanvasEngine {
         this.ctx.scale(this.camera.zoom, this.camera.zoom);
         this.ctx.translate(-this.camera.x, -this.camera.y);
 
+        // Calculate Viewport for Culling
+        const viewLeft = this.camera.x - (this.canvas.width / 2) / this.camera.zoom;
+        const viewRight = this.camera.x + (this.canvas.width / 2) / this.camera.zoom;
+        const viewTop = this.camera.y - (this.canvas.height / 2) / this.camera.zoom;
+        const viewBottom = this.camera.y + (this.canvas.height / 2) / this.camera.zoom;
+
         this.drawGrid();
 
         // Draw Groups
@@ -195,11 +201,6 @@ export class CanvasEngine {
         // Draw Nodes
         // Render selected nodes last so they are on top
         // Optimization: Culling
-        const viewLeft = this.camera.x - (this.canvas.width / 2) / this.camera.zoom;
-        const viewRight = this.camera.x + (this.canvas.width / 2) / this.camera.zoom;
-        const viewTop = this.camera.y - (this.canvas.height / 2) / this.camera.zoom;
-        const viewBottom = this.camera.y + (this.canvas.height / 2) / this.camera.zoom;
-
         // Expand viewport slightly to avoid popping
         const buffer = 100;
 
